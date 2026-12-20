@@ -2,6 +2,21 @@
 
 A running log of every update made to the birthday website.
 
+## v0.2.0 — Photobook (2026-12-21)
+
+### Added
+- A cartoon photobook now pops out of the gift box next to the letter (letter on the left, book on the right).
+- Tapping the photobook opens a page-flipping book: a cover page, one page per photo, and an end page.
+- Each photo page is a polaroid-style photo with a small date/place sticker and a **short caption** about how that moment felt.
+- Turn pages with the ◀ ▶ buttons, by swiping on a phone, or with the arrow keys. Esc closes it.
+- New settings in `script.js`: `BOOK` (cover and end text) and `PHOTOS` (the list of pages).
+- `photos/` folder for the real pictures.
+
+### Notes
+- The photobook is **placeholder only**: 6 blank frames with "Date / place" stickers and sample caption text. Replace them in `PHOTOS` when the photos are ready.
+- Envelope position and animation were adjusted to make room for the book. The letter is unchanged and still blank.
+- Tip: resize photos to about 1200px wide before adding them so the page loads fast on a phone.
+
 ## v0.1.0 — Foundation (2026-12-21)
 
 ### Added
@@ -21,4 +36,5 @@ A running log of every update made to the birthday website.
 ### Next ideas
 - Write the letter.
 - Add her real name.
-- Photos, memories timeline, music, extra surprises.
+- Real photos and captions.
+- Music, extra surprises.

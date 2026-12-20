@@ -1,6 +1,6 @@
 # 💜 Birthday Website
 
-A cute, cartoony, purple-themed interactive birthday site: a countdown, a gift box, and a letter inside.
+A cute, cartoony, purple-themed interactive birthday site: a countdown, and a gift box with a letter and a photobook inside.
 
 ## Run it
 Open `index.html` in a browser. No build step.
@@ -12,6 +12,11 @@ Open `index.html` in a browser. No build step.
 | `BIRTHDAY` | When the gift unlocks (Dec 22, 2026, 12:00 AM) |
 | `TEST_MODE` | `true` = gift opens any time. Set to `false` for launch |
 | `LETTER` | The letter's `to`, `body` and `from` text (blank for now) |
+| `BOOK` | Photobook cover title, subtitle and end-page text |
+| `PHOTOS` | The photobook pages: `src` (photo path), `date` (sticker) and `caption` (short message). Placeholders for now |
+
+## Adding photos
+Put pictures in the `photos/` folder (about 1200px wide is plenty), then point each entry in `PHOTOS` at one, e.g. `src: "photos/01.jpg"`.
 
 ## Updates
 See [CHANGELOG.md](CHANGELOG.md) for everything that's changed.

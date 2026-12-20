@@ -19,6 +19,27 @@ const LETTER = {
   from: ""    // e.g. "Forever yours, Me"
 };
 
+// The photobook: cover and end-page text
+const BOOK = {
+  title: "Our Memories",
+  subtitle: "",
+  end: "To be continued... 💜"
+};
+
+// The photobook pages. These are PLACEHOLDERS: replace them with your own.
+//   src:     path to the photo, e.g. "photos/01.jpg" (leave "" to show a placeholder frame)
+//   date:    small sticker on the photo (a date or place). Leave "" to hide it.
+//   caption: a short message about how that moment felt
+// To add a page, copy a line. To remove one, delete its line.
+const PHOTOS = [
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" }
+];
+
 /* ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -101,7 +122,7 @@ gift.addEventListener("click", (e) => {
 
   gift.classList.add("open");
   gift.setAttribute("aria-label", "Gift opened");
-  hint.textContent = "There's a letter for you 💌 Tap it!";
+  hint.textContent = "A letter 💌 and a photobook 📸 just for you! Tap them";
   confetti();
 });
 
@@ -122,4 +143,93 @@ $("envelope").addEventListener("click", (e) => {
 });
 $("closeLetter").addEventListener("click", closeLetter);
 overlay.addEventListener("click", (e) => { if (e.target === overlay) closeLetter(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLetter(); });
+
+/* ---------- Photobook ---------- */
+const bookOverlay = $("bookOverlay");
+const bookPage = $("bookPage");
+const prevBtn = $("prevPage");
+const nextBtn = $("nextPage");
+
+// cover + one page per photo + end page
+const pages = [{ type: "cover" }, ...PHOTOS.map((p) => ({ type: "photo", ...p })), { type: "end" }];
+let pageIndex = 0;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function buildPage(p, i) {
+  const wrap = el("div", "page page-" + p.type);
+  if (p.type === "cover") {
+    wrap.append(
+      el("div", "cover-doodle", "📖"),
+      el("h2", "cover-title", BOOK.title),
+      el("p", "cover-sub", BOOK.subtitle),
+      el("p", "cover-tap", "Tap ▶ to turn the page")
+    );
+  } else if (p.type === "end") {
+    wrap.append(
+      el("div", "cover-doodle", "💜"),
+      el("h2", "cover-title", BOOK.end),
+      el("p", "cover-sub", "Happy Birthday!")
+    );
+  } else {
+    const polaroid = el("figure", "polaroid");
+    const frame = el("div", "photo-frame");
+    if (p.src) {
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.caption || "A photo of us";
+      frame.appendChild(img);
+    } else {
+      frame.append(el("span", "ph-emoji", "📷"), el("span", "ph-text", "Photo " + i));
+    }
+    polaroid.appendChild(frame);
+    if (p.date) polaroid.appendChild(el("span", "photo-date", p.date));
+    wrap.append(polaroid, el("p", "photo-caption", p.caption));
+  }
+  return wrap;
+}
+
+function showPage(i, dir) {
+  pageIndex = Math.max(0, Math.min(pages.length - 1, i));
+  bookPage.className = "book-page";
+  bookPage.replaceChildren(buildPage(pages[pageIndex], pageIndex));
+  void bookPage.offsetWidth; // restart the flip animation
+  if (dir) bookPage.classList.add(dir > 0 ? "flip-next" : "flip-prev");
+  $("bookCount").textContent = pageIndex + 1 + " / " + pages.length;
+  prevBtn.disabled = pageIndex === 0;
+  nextBtn.disabled = pageIndex === pages.length - 1;
+}
+
+function openBook() { showPage(0, 0); bookOverlay.hidden = false; }
+function closeBook() { bookOverlay.hidden = true; }
+
+$("photobook").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (gift.classList.contains("open")) openBook();
+});
+prevBtn.addEventListener("click", () => showPage(pageIndex - 1, -1));
+nextBtn.addEventListener("click", () => showPage(pageIndex + 1, 1));
+$("closeBook").addEventListener("click", closeBook);
+bookOverlay.addEventListener("click", (e) => { if (e.target === bookOverlay) closeBook(); });
+
+// swipe left/right to turn pages
+let touchX = null;
+bookPage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+bookPage.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) < 40) return;
+  showPage(pageIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeLetter(); closeBook(); }
+  if (!bookOverlay.hidden && e.key === "ArrowRight") showPage(pageIndex + 1, 1);
+  if (!bookOverlay.hidden && e.key === "ArrowLeft") showPage(pageIndex - 1, -1);
+});

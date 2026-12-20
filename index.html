@@ -40,6 +40,11 @@
           <div class="env-heart">💜</div>
         </div>
 
+        <!-- photobook that pops out -->
+        <div class="photobook" id="photobook" role="button" tabindex="-1" aria-label="Open the photobook">
+          <div class="book-label"><span>📸</span><small>us</small></div>
+        </div>
+
         <div class="lid" id="lid">
           <div class="lid-ribbon"></div>
           <div class="bow">
@@ -71,6 +76,19 @@
       </div>
       <div class="paper-body" id="letterBody"></div>
       <p class="paper-from" id="letterFrom"></p>
+    </div>
+  </div>
+
+  <!-- photobook modal -->
+  <div class="overlay" id="bookOverlay" hidden>
+    <div class="book" id="book" role="dialog" aria-modal="true" aria-label="Photobook">
+      <button class="close" id="closeBook" aria-label="Close photobook">✕</button>
+      <div class="book-page" id="bookPage"></div>
+      <div class="book-nav">
+        <button class="nav-btn" id="prevPage" aria-label="Previous page">◀</button>
+        <span class="book-count" id="bookCount"></span>
+        <button class="nav-btn" id="nextPage" aria-label="Next page">▶</button>
+      </div>
     </div>
   </div>
 

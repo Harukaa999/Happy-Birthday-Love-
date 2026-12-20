@@ -195,7 +195,7 @@ body {
   border: 4px solid var(--outline); border-radius: 10px;
   box-shadow: 0 4px 0 var(--outline);
   transition: transform 0.9s 0.35s cubic-bezier(.3,1.5,.5,1), opacity 0.2s;
-  opacity: 0; transform: translateY(0) scale(0.8);
+  opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.8);
   z-index: 1; cursor: pointer; pointer-events: none;
 }
 .env-flap {
@@ -208,10 +208,43 @@ body {
 .env-heart { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); font-size: 1.5rem; animation: pulse 1.2s ease-in-out infinite; }
 
 .gift.open .envelope {
-  opacity: 1; transform: translateY(-118px) scale(1);
+  opacity: 1; transform: translate(-58px, -118px) rotate(-6deg) scale(1);
   pointer-events: auto; z-index: 4;
 }
-.gift.open .envelope:hover { transform: translateY(-126px) scale(1.06) rotate(-2deg); }
+.gift.open .envelope:hover { transform: translate(-58px, -128px) rotate(-3deg) scale(1.06); }
+
+/* ===== Photobook (the second thing inside the gift) ===== */
+.photobook {
+  position: absolute; left: 50%; bottom: 40px; margin-left: -48px;
+  width: 96px; height: 118px;
+  background: var(--pink);
+  border: 4px solid var(--outline); border-radius: 8px 16px 16px 8px;
+  box-shadow: 0 4px 0 var(--outline), inset -8px -6px 0 rgba(59, 29, 110, 0.12);
+  transition: transform 0.9s 0.5s cubic-bezier(.3,1.5,.5,1), opacity 0.2s 0.5s;
+  opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.8);
+  z-index: 1; cursor: pointer; pointer-events: none; overflow: hidden;
+}
+.photobook::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 16px;
+  background: var(--purple-500); border-right: 4px solid var(--outline);
+}
+.photobook::after {
+  content: ""; position: absolute; right: 12px; top: -2px; width: 14px; height: 30px;
+  background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.book-label {
+  position: absolute; left: 26px; right: 10px; top: 38px; padding: 6px 0 4px;
+  background: var(--cream); border: 3px solid var(--outline); border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; line-height: 1.1;
+}
+.book-label span { font-size: 1.5rem; }
+.book-label small { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.1rem; color: var(--purple-700); }
+
+.gift.open .photobook {
+  opacity: 1; transform: translate(66px, -112px) rotate(6deg) scale(1);
+  pointer-events: auto; z-index: 4;
+}
+.gift.open .photobook:hover { transform: translate(66px, -122px) rotate(3deg) scale(1.06); }
 
 /* ===== Letter modal ===== */
 .overlay {
@@ -256,6 +289,81 @@ body {
   background-attachment: local;
 }
 .paper-from { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.7rem; text-align: right; color: var(--purple-700); margin-top: 10px; min-height: 1.2em; }
+
+/* ===== Photobook modal ===== */
+.book {
+  position: relative; width: min(420px, 100%); max-height: 94vh; overflow-y: auto;
+  background: var(--cream);
+  border: 5px solid var(--outline); border-radius: 26px;
+  box-shadow: 0 10px 0 var(--outline);
+  padding: 22px 18px 16px;
+  animation: pop 0.5s cubic-bezier(.3,1.6,.5,1);
+}
+.book-page {
+  min-height: 430px; display: flex; align-items: center; justify-content: center;
+  perspective: 900px; touch-action: pan-y;
+}
+.page {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  padding-top: 14px;
+}
+.flip-next .page { animation: flipNext 0.45s ease both; transform-origin: left center; }
+.flip-prev .page { animation: flipPrev 0.45s ease both; transform-origin: right center; }
+@keyframes flipNext { from { transform: rotateY(65deg) translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flipPrev { from { transform: rotateY(-65deg) translateX(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* photo page */
+.polaroid {
+  position: relative; width: min(270px, 78%); background: #fff;
+  border: 4px solid var(--outline); border-radius: 12px;
+  box-shadow: 0 6px 0 var(--outline);
+  padding: 10px 10px 30px; transform: rotate(-2deg);
+}
+.polaroid::before {
+  content: ""; position: absolute; top: -14px; left: 50%; width: 70px; height: 24px; transform: translateX(-50%) rotate(3deg);
+  background: rgba(255, 158, 216, 0.85); border: 3px solid var(--outline); border-radius: 4px;
+}
+.photo-frame {
+  width: 100%; aspect-ratio: 4 / 5; overflow: hidden;
+  background: repeating-linear-gradient(45deg, var(--purple-100), var(--purple-100) 12px, #e3d3ff 12px, #e3d3ff 24px);
+  border: 3px solid var(--outline); border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-emoji { font-size: 2.8rem; }
+.ph-text { font-weight: 600; color: var(--purple-700); }
+.photo-date {
+  position: absolute; right: -10px; bottom: -14px; transform: rotate(4deg);
+  background: var(--yellow); color: var(--outline);
+  border: 3px solid var(--outline); border-radius: 999px;
+  padding: 2px 12px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 3px 0 var(--outline);
+}
+.photo-caption {
+  font-family: "Caveat", cursive; font-weight: 500; font-size: 1.45rem; line-height: 1.25;
+  color: var(--ink); padding: 6px 8px 0; max-width: 340px;
+}
+
+/* cover + end pages */
+.page-cover, .page-end { gap: 10px; }
+.cover-doodle { font-size: 4rem; animation: bob 3s ease-in-out infinite; }
+.cover-title {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 3rem; line-height: 1;
+  color: var(--purple-700); -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--outline);
+}
+.cover-sub { font-size: 1rem; color: var(--purple-500); font-weight: 500; }
+.cover-tap { font-size: 0.85rem; color: var(--purple-500); margin-top: 10px; }
+
+/* navigation */
+.book-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.nav-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--purple-500); color: #fff; font-size: 1rem;
+  border: 4px solid var(--outline); box-shadow: 0 4px 0 var(--outline); cursor: pointer;
+}
+.nav-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+.book-count { font-weight: 600; color: var(--purple-700); }
 
 /* ===== Confetti ===== */
 .confetti {
