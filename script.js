@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Her name shown in the title
-const HER_NAME = "My Love";
+const HER_NAME = "Kehlene";
 
 // The big day: December 22, 2026 at 12:00 AM (local time of whoever opens it)
 const BIRTHDAY = new Date(2026, 11, 22, 0, 0, 0);
@@ -12,10 +12,10 @@ const BIRTHDAY = new Date(2026, 11, 22, 0, 0, 0);
 // Set to false at the end so it only unlocks on the birthday.
 const TEST_MODE = true;
 
-// The letter. Leave empty for now; fill it in when you're ready.
+// The letter (line breaks are kept; leave "to" or "from" empty to hide them)
 const LETTER = {
-  to: "",     // e.g. "Dear Her Name,"
-  body: "",   // the message (line breaks are kept)
+  to: "Dear Kehlene,",
+  body: "Happy Birthday my lovee! I always do! kahit dko pa sabihin lab kita lagii! anywayss sorry love if this is all that i could afford to do for now babawi me sayo and buy u things once na magkaron me ng money for now i hope that you could appreciate this little effort of mine.",
   from: ""    // e.g. "Forever yours, Me"
 };
 

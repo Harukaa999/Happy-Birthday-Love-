@@ -2,6 +2,22 @@
 
 A running log of every update made to the birthday website.
 
+## v0.4.0 — The letter and her name (2026-12-21)
+
+### Added
+- Her name, **Kehlene**, now shows in the title ("Happy Birthday Kehlene").
+- The letter is written into the envelope, **word for word as written**, with no edits to the wording.
+- A "Dear Kehlene," heading at the top of the letter.
+
+### Notes
+- The letter has no sign-off yet (`from` is empty). Add one in `LETTER.from` in `script.js` if wanted.
+- To remove the "Dear Kehlene," heading, set `LETTER.to` to `""`.
+
+### To do
+- Decide: keep the café strip as one page, or split it into 3.
+- Add more photos if wanted.
+- Before launch: set `TEST_MODE = false`.
+
 ## v0.3.2 — Real captions checked and layout fixed (2026-12-21)
 
 ### Changed
