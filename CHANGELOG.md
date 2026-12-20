@@ -2,6 +2,14 @@
 
 A running log of every update made to the birthday website.
 
+## v0.4.2 — Decisions (2026-12-21)
+
+### Decided (no code changes)
+- The café strip stays as **one tall page** (not split).
+- **No more photos** will be added. The book stays at 8 photos.
+- `TEST_MODE` stays **on** for now. Still to switch off before launch.
+- The photos stay on the public repo for now, until the signal is given to take them back.
+
 ## v0.4.1 — Removed the letter heading (2026-12-21)
 
 ### Changed

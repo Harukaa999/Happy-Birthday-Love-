@@ -20,10 +20,11 @@ Put pictures in the `photos/` folder (about 1200px wide is plenty), then point e
 
 ## To do
 - [x] Captions for the 8 photos
-- [ ] Café strip (photo 7): one page or split into 3?
+- [x] Café strip (photo 7): stays as one page
 - [x] The letter, and her name
-- [ ] Any extra photos
-- [ ] Set `TEST_MODE = false` before launch
+- [x] Extra photos: none needed
+- [ ] Set `TEST_MODE = false` before launch (waiting for the go-ahead)
+- [ ] Take the photos back off the public repo (waiting for the signal)
 
 ## Updates
 See [CHANGELOG.md](CHANGELOG.md) for everything that's changed.
