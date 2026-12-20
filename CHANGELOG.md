@@ -2,6 +2,20 @@
 
 A running log of every update made to the birthday website.
 
+## v0.3.2 — Real captions checked and layout fixed (2026-12-21)
+
+### Changed
+- Reviewed the 8 real captions written in `script.js`. The code is valid and they match the swapped photo order, so no caption swap was needed.
+- Fixed two small typos: photo 8 "Spending **out** first proper paskuhan" is now "**our** first", and photo 3 got a comma ("and only you**,** not even a relative").
+- The ◀ ▶ buttons now **always stay visible**. Before, long captions on small phones pushed them off the bottom of the card.
+- On short phones the photo and caption shrink a little so long captions fit without scrolling.
+
+### To do
+- Write the letter, and add her name.
+- Decide: keep the café strip as one page, or split it into 3.
+- Add more photos if wanted.
+- Before launch: set `TEST_MODE = false`.
+
 ## v0.3.1 — Swapped photos 6 and 7 (2026-12-21)
 
 ### Changed

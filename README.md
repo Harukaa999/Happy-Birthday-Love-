@@ -19,7 +19,7 @@ Open `index.html` in a browser. No build step.
 Put pictures in the `photos/` folder (about 1200px wide is plenty), then point each entry in `PHOTOS` at one, e.g. `src: "photos/01.jpg"`.
 
 ## To do
-- [ ] Captions for the 8 photos
+- [x] Captions for the 8 photos
 - [ ] Café strip (photo 7): one page or split into 3?
 - [ ] The letter, and her name
 - [ ] Any extra photos
