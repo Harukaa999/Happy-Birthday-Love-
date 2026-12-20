@@ -2,6 +2,11 @@
 
 A running log of every update made to the birthday website.
 
+## v0.4.1 — Removed the letter heading (2026-12-21)
+
+### Changed
+- Removed the "Dear Kehlene," heading. The letter now starts directly with the message (`LETTER.to` is `""`).
+
 ## v0.4.0 — The letter and her name (2026-12-21)
 
 ### Added

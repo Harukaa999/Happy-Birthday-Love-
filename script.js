@@ -14,7 +14,7 @@ const TEST_MODE = true;
 
 // The letter (line breaks are kept; leave "to" or "from" empty to hide them)
 const LETTER = {
-  to: "Dear Kehlene,",
+  to: "",
   body: "Happy Birthday my lovee! I always do! kahit dko pa sabihin lab kita lagii! anywayss sorry love if this is all that i could afford to do for now babawi me sayo and buy u things once na magkaron me ng money for now i hope that you could appreciate this little effort of mine.",
   from: ""    // e.g. "Forever yours, Me"
 };
