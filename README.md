@@ -20,7 +20,7 @@ Put pictures in the `photos/` folder (about 1200px wide is plenty), then point e
 
 ## To do
 - [ ] Captions for the 8 photos
-- [ ] Café strip (photo 6): one page or split into 3?
+- [ ] Café strip (photo 7): one page or split into 3?
 - [ ] The letter, and her name
 - [ ] Any extra photos
 - [ ] Set `TEST_MODE = false` before launch

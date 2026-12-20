@@ -2,6 +2,13 @@
 
 A running log of every update made to the birthday website.
 
+## v0.3.1 — Swapped photos 6 and 7 (2026-12-21)
+
+### Changed
+- Photos 6 and 7 swapped places by swapping the image files (`photos/06.jpg` and `photos/07.jpg`). `script.js` was not touched.
+- The **campus crosswalk** photo is now page 6, and the **café strip** is now page 7.
+- Captions were **not** swapped; they stay where they are until asked.
+
 ## v0.3.0 — First 8 photos (2026-12-21)
 
 ### Added
