@@ -26,18 +26,20 @@ const BOOK = {
   end: "To be continued... 💜"
 };
 
-// The photobook pages. These are PLACEHOLDERS: replace them with your own.
+// The photobook pages. The photos are in; the captions are still PLACEHOLDERS.
 //   src:     path to the photo, e.g. "photos/01.jpg" (leave "" to show a placeholder frame)
 //   date:    small sticker on the photo (a date or place). Leave "" to hide it.
 //   caption: a short message about how that moment felt
 // To add a page, copy a line. To remove one, delete its line.
 const PHOTOS = [
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" },
-  { src: "", date: "Date / place", caption: "A little message about how this moment felt goes here 💜" }
+  { src: "photos/01.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/02.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/03.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/04.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/05.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/06.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/07.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" },
+  { src: "photos/08.jpg", date: "", caption: "A little message about how this moment felt goes here 💜" }
 ];
 
 /* ========================================================= */
@@ -180,6 +182,7 @@ function buildPage(p, i) {
     const polaroid = el("figure", "polaroid");
     const frame = el("div", "photo-frame");
     if (p.src) {
+      frame.classList.add("has-img");
       const img = document.createElement("img");
       img.src = p.src;
       img.alt = p.caption || "A photo of us";

@@ -2,6 +2,27 @@
 
 A running log of every update made to the birthday website.
 
+## v0.3.0 — First 8 photos (2026-12-21)
+
+### Added
+- The first 8 photos are in the photobook (`photos/01.jpg` to `photos/08.jpg`), in the order they were sent. They were resized to at most 1200px wide to keep the page fast on phones.
+- Photo frames now **fit each photo's own shape** (portrait, wide landscape, or the tall café strip), so nobody gets cropped.
+
+### Changed
+- Date/place stickers are hidden for these photos (`date: ""`).
+- When the gift opens, the page now makes extra room above the box so the hint text no longer overlaps the letter and photobook.
+
+### Notes
+- Captions are still **placeholders**.
+- Photo 6 is a 3-frame café strip shown as one tall photo. It can be split into 3 separate pages if preferred.
+
+### To do
+- Write a short caption for each photo (how that moment felt).
+- Decide: keep the café strip as one page, or split it into 3.
+- Write the letter, and add her name.
+- Add more photos if wanted.
+- Before launch: set `TEST_MODE = false`.
+
 ## v0.2.0 — Photobook (2026-12-21)
 
 ### Added
