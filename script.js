@@ -37,7 +37,7 @@ const PHOTOS = [
   { src: "photos/03.jpg", date: "", caption: "To think that now I could even hug you comfortably and only you, not even a relative." },
   { src: "photos/04.jpg", date: "", caption: "I still can't believe how this was just a few years ago." },
   { src: "photos/05.jpg", date: "", caption: "Then comes our graduation day, yet it didn't feel wrong because I know you and I would still be in the same school" },
-  { src: "photos/06.jpg", date: "", caption: "I never thought this day would come too that you and I would start talking again" },
+  { src: "photos/06.jpg", date: "", caption: "I never thought this day would come too, that you and I would start talking again" },
   { src: "photos/07.jpg", date: "", caption: "And yet here we are 😊" },
   { src: "photos/08.jpg", date: "", caption: "Spending our first proper paskuhan cause we couldn't spend it properly last time (●'◡'●)" }
 ];
