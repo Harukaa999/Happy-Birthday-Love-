@@ -19,6 +19,10 @@ const LETTER = {
   from: ""    // e.g. "Forever yours, Me"
 };
 
+// Background music: the song file is audio/mahika.mp3. Volume is FIXED at 50% on purpose
+// (there is no volume control on the page). 0.5 = 50%.
+const MUSIC_VOLUME = 0.5;
+
 // The purple tulip you can spin in 3D. Optional short message shown under it ("" = none).
 const TULIP = {
   caption: ""
@@ -286,3 +290,77 @@ $("tulip").addEventListener("click", (e) => {
 });
 $("closeFlower").addEventListener("click", closeFlower);
 flowerOverlay.addEventListener("click", (e) => { if (e.target === flowerOverlay) closeFlower(); });
+
+/* ---------- Background music ---------- */
+const bgm = $("bgm");
+const musicBtn = $("musicBtn");
+let musicWanted = true;   // she hasn't turned it off
+let musicStarted = false; // becomes true on her first tap
+let musicCtx = null, musicGain = null;
+
+// Phones only allow sound after a tap, and iPhones ignore audio.volume,
+// so the fixed 50% is applied with a Web Audio gain node where possible.
+function setupMusicVolume() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && /^https?:/.test(location.protocol)) {
+      musicCtx = new AC();
+      musicGain = musicCtx.createGain();
+      musicGain.gain.value = MUSIC_VOLUME;
+      musicCtx.createMediaElementSource(bgm).connect(musicGain).connect(musicCtx.destination);
+      return;
+    }
+  } catch (e) { musicCtx = null; musicGain = null; }
+  bgm.volume = MUSIC_VOLUME;
+}
+// keep the volume locked even if something tries to change it
+bgm.addEventListener("volumechange", () => {
+  const locked = musicGain ? 1 : MUSIC_VOLUME; // with the gain node, the element itself stays at full and the node does the 50%
+  if (Math.abs(bgm.volume - locked) > 0.01) bgm.volume = locked;
+});
+
+function updateMusicBtn() {
+  musicBtn.classList.toggle("idle", !musicStarted);
+  musicBtn.classList.toggle("off", musicStarted && !musicWanted);
+  musicBtn.classList.toggle("playing", musicWanted && !bgm.paused);
+  musicBtn.setAttribute("aria-pressed", String(musicStarted && musicWanted));
+  musicBtn.setAttribute("aria-label", musicStarted && musicWanted ? "Turn the music off" : "Turn the music on");
+}
+
+function playMusic() {
+  if (!musicWanted) return;
+  if (musicCtx && musicCtx.state === "suspended") musicCtx.resume();
+  const p = bgm.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+  setupMusicVolume();
+  playMusic();
+  updateMusicBtn();
+}
+
+// the first tap (or key press) anywhere starts the music
+function firstGesture(e) {
+  if (musicStarted || musicBtn.contains(e.target)) return;
+  startMusic();
+  ["pointerup", "click", "keydown"].forEach((t) => document.removeEventListener(t, firstGesture, true));
+}
+["pointerup", "click", "keydown"].forEach((t) => document.addEventListener(t, firstGesture, true));
+
+musicBtn.addEventListener("click", () => {
+  if (!musicStarted) { startMusic(); return; }
+  musicWanted = !musicWanted;
+  if (musicWanted) playMusic(); else bgm.pause();
+  updateMusicBtn();
+});
+bgm.addEventListener("play", updateMusicBtn);
+bgm.addEventListener("pause", updateMusicBtn);
+
+// pause when she switches away, pick up again when she comes back
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) bgm.pause();
+  else if (musicStarted && musicWanted) playMusic();
+});

@@ -2,6 +2,20 @@
 
 A running log of every update made to the birthday website.
 
+## v0.7.0 — Background music (2026-12-21)
+
+### Added
+- Background music: **"Mahika" by Adie & Janine Berdin** (`audio/mahika.mp3`, 3:20, about 3 MB). It loops.
+- It **starts on her first tap anywhere** on the page (phones don't allow sound before a tap), even while the gift is still locked.
+- Volume is **fixed at 50%** and there is no volume control on the page (`MUSIC_VOLUME` in `script.js`). On iPhones the page can't set volume directly, so the 50% is applied with a Web Audio gain control there. Her phone's own volume buttons still work, as they always will.
+- A small cartoon 🎵 button in the top-left corner turns the music off and on. It pulses until she taps, so she notices it.
+- The music pauses when she switches to another app or tab, and resumes when she comes back.
+
+### Notes
+- Tested over a local web address (the same way GitHub Pages serves it): no sound before a tap, plays after a tap, the button works, an outside attempt to change the volume snaps back, and the letter, photobook and bouquet all still work with the music on. No errors.
+- The song file is stored in the public repo, so anyone with the link could download it.
+- The embedded cover art was removed from the file to keep it small.
+
 ## v0.6.1 — Test mode off, gift locked until her birthday (2026-12-21)
 
 ### Changed

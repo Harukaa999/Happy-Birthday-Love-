@@ -136,6 +136,10 @@
     </div>
   </div>
 
+  <!-- background music (starts on her first tap; volume is fixed at 50% in script.js) -->
+  <audio id="bgm" src="audio/mahika.mp3" loop preload="none"></audio>
+  <button class="music-btn idle" id="musicBtn" aria-label="Turn the music on" aria-pressed="false"><span class="note">🎵</span></button>
+
   <!-- tulip modal (the 3D library loads only when it is first opened) -->
   <div class="overlay" id="flowerOverlay" hidden>
     <div class="flower-card" role="dialog" aria-modal="true" aria-label="Purple tulip">
