@@ -24,7 +24,7 @@ Put pictures in the `photos/` folder (about 1200px wide is plenty), then point e
 - [x] Café strip (photo 7): stays as one page
 - [x] The letter, and her name
 - [x] Extra photos: none needed
-- [ ] Set `TEST_MODE = false` before launch (waiting for the go-ahead)
+- [x] Set `TEST_MODE = false` before launch (done, gift unlocks Dec 22, 12:00 AM)
 - [ ] Take the photos back off the public repo (waiting for the signal)
 
 ## Updates

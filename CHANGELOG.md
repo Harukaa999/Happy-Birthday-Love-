@@ -2,6 +2,18 @@
 
 A running log of every update made to the birthday website.
 
+## v0.6.1 — Test mode off, gift locked until her birthday (2026-12-21)
+
+### Changed
+- `TEST_MODE` is now **`false`**. The yellow "Test mode" badge is gone and the gift is **locked until December 22, 2026, 12:00 AM** (the time on the phone opening it). Before then, tapping the gift just shakes it and says "Not yet! Wait for the timer 💜".
+
+### Tested
+- With a fake clock set to Philippine time: locked at 7:30 PM and at 11:59:50 PM on Dec 21, unlocked at 12:00:05 AM on Dec 22 and all day after. No errors.
+
+### Notes
+- To test the opened gift again later, set `TEST_MODE = true` temporarily (and set it back to `false` afterwards).
+- The lock is a "soft" lock: it follows the phone's clock, and the page's code is public, so it keeps the surprise but is not a secret.
+
 ## v0.6.0 — Tulip bouquet (2026-12-21)
 
 ### Changed

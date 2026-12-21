@@ -10,7 +10,7 @@ const BIRTHDAY = new Date(2026, 11, 22, 0, 0, 0);
 
 // TEST MODE: while true, the gift can be opened any time.
 // Set to false at the end so it only unlocks on the birthday.
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 // The letter (line breaks are kept; leave "to" or "from" empty to hide them)
 const LETTER = {
