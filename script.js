@@ -19,6 +19,11 @@ const LETTER = {
   from: ""    // e.g. "Forever yours, Me"
 };
 
+// The purple tulip you can spin in 3D. Optional short message shown under it ("" = none).
+const TULIP = {
+  caption: ""
+};
+
 // The photobook: cover and end-page text
 const BOOK = {
   title: "Our Memories",
@@ -124,7 +129,7 @@ gift.addEventListener("click", (e) => {
 
   gift.classList.add("open");
   gift.setAttribute("aria-label", "Gift opened");
-  hint.textContent = "A letter 💌 and a photobook 📸 just for you! Tap them";
+  hint.textContent = "A letter 💌, a photobook 📸 and a tulip 🌷 just for you! Tap them";
   confetti();
 });
 
@@ -232,7 +237,52 @@ bookPage.addEventListener("touchend", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { closeLetter(); closeBook(); }
+  if (e.key === "Escape") { closeLetter(); closeBook(); closeFlower(); }
   if (!bookOverlay.hidden && e.key === "ArrowRight") showPage(pageIndex + 1, 1);
   if (!bookOverlay.hidden && e.key === "ArrowLeft") showPage(pageIndex - 1, -1);
 });
+
+/* ---------- Tulip (3D) ---------- */
+const flowerOverlay = $("flowerOverlay");
+let flowerLoad = null;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Could not load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+// the 3D library is only downloaded the first time the tulip is opened
+function ensureFlower() {
+  if (!flowerLoad) flowerLoad = loadScript("lib/three.min.js").then(() => loadScript("flower.js"));
+  return flowerLoad;
+}
+
+function openFlower() {
+  const cap = $("flowerCaption");
+  cap.textContent = TULIP.caption;
+  cap.hidden = !TULIP.caption;
+  flowerOverlay.hidden = false;
+  ensureFlower()
+    .then(() => window.TulipViewer.open($("flowerStage")))
+    .catch(() => {
+      flowerLoad = null;
+      const note = document.querySelector(".flower-loading");
+      if (note) { note.hidden = false; note.textContent = "Couldn't load the 3D tulip 🌷 Try again in a moment."; }
+    });
+}
+function closeFlower() {
+  flowerOverlay.hidden = true;
+  if (window.TulipViewer) window.TulipViewer.close();
+}
+
+$("tulip").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (gift.classList.contains("open")) openFlower();
+});
+$("closeFlower").addEventListener("click", closeFlower);
+flowerOverlay.addEventListener("click", (e) => { if (e.target === flowerOverlay) closeFlower(); });

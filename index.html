@@ -40,6 +40,14 @@
           <div class="env-heart">💜</div>
         </div>
 
+        <!-- purple tulip that rises from the middle (tap to view in 3D) -->
+        <div class="tulip" id="tulip" role="button" tabindex="-1" aria-label="Look at the tulip">
+          <span class="tl-leaf l"></span>
+          <span class="tl-leaf r"></span>
+          <span class="tl-stem"></span>
+          <span class="tl-head"><i class="p1"></i><i class="p2"></i><i class="p3"></i></span>
+        </div>
+
         <!-- photobook that pops out -->
         <div class="photobook" id="photobook" role="button" tabindex="-1" aria-label="Open the photobook">
           <div class="book-label"><span>📸</span><small>us</small></div>
@@ -89,6 +97,18 @@
         <span class="book-count" id="bookCount"></span>
         <button class="nav-btn" id="nextPage" aria-label="Next page">▶</button>
       </div>
+    </div>
+  </div>
+
+  <!-- tulip modal (the 3D library loads only when it is first opened) -->
+  <div class="overlay" id="flowerOverlay" hidden>
+    <div class="flower-card" role="dialog" aria-modal="true" aria-label="Purple tulip">
+      <button class="close" id="closeFlower" aria-label="Close tulip">✕</button>
+      <div class="flower-stage" id="flowerStage">
+        <p class="flower-loading">Growing your tulip… 🌱</p>
+      </div>
+      <p class="flower-caption" id="flowerCaption" hidden></p>
+      <p class="flower-hint">👆 Drag to spin and tilt · pinch or scroll to zoom</p>
     </div>
   </div>
 

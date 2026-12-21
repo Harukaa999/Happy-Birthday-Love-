@@ -2,6 +2,26 @@
 
 A running log of every update made to the birthday website.
 
+## v0.5.0 — 3D purple tulip (2026-12-21)
+
+### Added
+- A **purple tulip** now rises from the middle of the gift box, between the letter and the photobook.
+- Tapping it opens a full-screen **3D viewer** in the same cartoony style (outlined, cell-shaded, with a smiling face and floating sparkles).
+- **Drag** to spin it around and tilt it, **pinch or scroll** to zoom (zooming glides up toward the flower head). It turns slowly by itself until touched, and resumes after a few seconds of no touch.
+- New files: `flower.js` (the tulip and its controls) and `lib/three.min.js` (the 3D library, three.js r150, included in the repo so nothing is loaded from outside). The library only downloads the first time the tulip is opened, so the first page load stays fast.
+- New setting in `script.js`: `TULIP.caption`, an optional short message shown under the tulip (empty for now).
+
+### Changed
+- When the gift opens, the lid now pops off and fades away, the letter moves to the left and the photobook to the right, so the tulip stands clear in the middle.
+- Hint text now mentions the tulip.
+
+### Fixed
+- The photobook's **✕ button could not be tapped** (the page area sat on top of it, so only tapping outside the book closed it). It is now always on top. This bug dates from v0.2.0.
+
+### Notes
+- If a phone can't run 3D graphics, the viewer shows a short message instead of breaking the page.
+- Tested on a phone-sized screen: letter, photobook and tulip all open, close and reopen without errors.
+
 ## v0.4.2 — Decisions (2026-12-21)
 
 ### Decided (no code changes)

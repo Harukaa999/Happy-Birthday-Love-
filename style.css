@@ -97,7 +97,7 @@ body {
 /* ===== Gift box ===== */
 .gift-wrap { margin-top: 20px; transition: margin-top 0.5s ease; }
 /* make room above the box for the lid, letter and photobook when it opens */
-.gift-wrap:has(.gift.open) { margin-top: 120px; }
+.gift-wrap:has(.gift.open) { margin-top: 130px; }
 
 .gift {
   position: relative; width: 220px; height: 220px;
@@ -137,6 +137,7 @@ body {
   border: 5px solid var(--outline); border-radius: 0 0 22px 22px;
   box-shadow: inset -14px -10px 0 rgba(59, 29, 110, 0.18), inset 10px 8px 0 rgba(255,255,255,0.18);
   overflow: hidden;
+  z-index: 3; /* in front of the tulip's stem so it looks like it grows from inside the box */
 }
 .box-ribbon {
   position: absolute; left: 50%; top: 0; bottom: 0; width: 32px; transform: translateX(-50%);
@@ -167,7 +168,7 @@ body {
   background: var(--purple-300);
   border: 5px solid var(--outline); border-radius: 16px;
   box-shadow: inset -10px -6px 0 rgba(59, 29, 110, 0.15), inset 8px 6px 0 rgba(255,255,255,0.3);
-  transition: transform 0.7s cubic-bezier(.3,1.6,.5,1);
+  transition: transform 0.7s cubic-bezier(.3,1.6,.5,1), opacity 0.5s 0.25s ease;
   transform-origin: left bottom;
   z-index: 3;
 }
@@ -187,7 +188,7 @@ body {
   width: 20px; height: 20px; background: #ff7bbf; border: 4px solid var(--outline); border-radius: 50%; z-index: 1;
 }
 
-.gift.open .lid { transform: translate(70px, -120px) rotate(28deg); }
+.gift.open .lid { transform: translate(60px, -250px) rotate(34deg); opacity: 0; pointer-events: none; }
 
 /* ===== Envelope (the letter inside) ===== */
 .envelope {
@@ -210,10 +211,69 @@ body {
 .env-heart { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); font-size: 1.5rem; animation: pulse 1.2s ease-in-out infinite; }
 
 .gift.open .envelope {
-  opacity: 1; transform: translate(-58px, -118px) rotate(-6deg) scale(1);
+  opacity: 1; transform: translate(-86px, -96px) rotate(-8deg) scale(1);
   pointer-events: auto; z-index: 4;
 }
-.gift.open .envelope:hover { transform: translate(-58px, -128px) rotate(-3deg) scale(1.06); }
+.gift.open .envelope:hover { transform: translate(-86px, -106px) rotate(-4deg) scale(1.06); }
+
+/* ===== Tulip (rises from the middle of the box) ===== */
+.tulip {
+  position: absolute; left: 50%; bottom: 40px; margin-left: -34px;
+  width: 68px; height: 190px;
+  opacity: 0; transform: translateY(60px) scale(0.7); transform-origin: bottom center;
+  transition: transform 0.9s 0.65s cubic-bezier(.3,1.5,.5,1), opacity 0.2s 0.65s;
+  z-index: 2; cursor: pointer; pointer-events: none;
+}
+.gift.open .tulip { opacity: 1; transform: translateY(-62px) scale(1); pointer-events: auto; }
+.gift.open .tulip:hover { transform: translateY(-70px) scale(1.05) rotate(2deg); }
+.gift.open .tulip { animation: sway 3.2s 1.6s ease-in-out infinite; }
+@keyframes sway { 0%,100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+
+.tl-stem {
+  position: absolute; left: 50%; bottom: 0; width: 10px; height: 128px; margin-left: -5px;
+  background: #7ed99a; border: 3px solid var(--outline); border-radius: 6px;
+}
+.tl-leaf {
+  position: absolute; bottom: 4px; width: 22px; height: 70px;
+  background: #5cc97b; border: 3px solid var(--outline);
+}
+.tl-leaf.l { left: 4px;  border-radius: 100% 0 100% 0; transform: rotate(-12deg); }
+.tl-leaf.r { right: 4px; border-radius: 0 100% 0 100%; transform: rotate(12deg); }
+.tl-head { position: absolute; left: 50%; top: 4px; width: 60px; height: 70px; margin-left: -30px; }
+.tl-head i {
+  position: absolute; bottom: 0; width: 30px; height: 62px;
+  background: linear-gradient(to top, #8a4bdc, #c79bff);
+  border: 3px solid var(--outline);
+  border-radius: 50% 50% 46% 46% / 78% 78% 22% 22%;
+}
+.tl-head .p1 { left: 1px;  transform: rotate(-13deg); transform-origin: bottom center; }
+.tl-head .p2 { right: 1px; transform: rotate(13deg);  transform-origin: bottom center; }
+.tl-head .p3 { left: 50%; margin-left: -15px; height: 68px; z-index: 1; }
+
+/* ===== Tulip viewer (3D) ===== */
+.flower-card {
+  position: relative; width: min(420px, 100%); height: min(640px, 90vh);
+  background: radial-gradient(circle at 50% 40%, #f6edff 0%, #dcc3ff 55%, #b98cff 100%);
+  border: 5px solid var(--outline); border-radius: 26px;
+  box-shadow: 0 10px 0 var(--outline);
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: pop 0.5s cubic-bezier(.3,1.6,.5,1);
+}
+.flower-card .close { z-index: 5; }
+.flower-stage { position: relative; flex: 1 1 auto; min-height: 0; }
+.flower-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.flower-canvas.grabbing { cursor: grabbing; }
+.flower-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; color: var(--purple-700); text-align: center; padding: 0 20px;
+}
+.flower-loading[hidden] { display: none; }
+.flower-caption {
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.2;
+  text-align: center; color: var(--ink); padding: 4px 18px 0;
+}
+.flower-caption[hidden] { display: none; }
+.flower-hint { text-align: center; font-weight: 500; font-size: 0.85rem; color: var(--purple-700); padding: 6px 12px 14px; }
 
 /* ===== Photobook (the second thing inside the gift) ===== */
 .photobook {
@@ -243,10 +303,10 @@ body {
 .book-label small { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.1rem; color: var(--purple-700); }
 
 .gift.open .photobook {
-  opacity: 1; transform: translate(66px, -112px) rotate(6deg) scale(1);
+  opacity: 1; transform: translate(88px, -92px) rotate(8deg) scale(1);
   pointer-events: auto; z-index: 4;
 }
-.gift.open .photobook:hover { transform: translate(66px, -122px) rotate(3deg) scale(1.06); }
+.gift.open .photobook:hover { transform: translate(88px, -102px) rotate(4deg) scale(1.06); }
 
 /* ===== Letter modal ===== */
 .overlay {
@@ -276,6 +336,7 @@ body {
   background: var(--pink); color: var(--outline);
   border: 3px solid var(--outline); font-size: 1rem; font-weight: 700; cursor: pointer;
   box-shadow: 0 3px 0 var(--outline);
+  z-index: 10; /* always above the page content, so the ✕ can be tapped */
 }
 .close:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
 
