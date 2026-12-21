@@ -211,44 +211,24 @@ body {
 .env-heart { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); font-size: 1.5rem; animation: pulse 1.2s ease-in-out infinite; }
 
 .gift.open .envelope {
-  opacity: 1; transform: translate(-86px, -96px) rotate(-8deg) scale(1);
+  opacity: 1; transform: translate(-98px, -92px) rotate(-8deg) scale(1);
   pointer-events: auto; z-index: 4;
 }
-.gift.open .envelope:hover { transform: translate(-86px, -106px) rotate(-4deg) scale(1.06); }
+.gift.open .envelope:hover { transform: translate(-98px, -102px) rotate(-4deg) scale(1.06); }
 
 /* ===== Tulip (rises from the middle of the box) ===== */
 .tulip {
-  position: absolute; left: 50%; bottom: 40px; margin-left: -34px;
-  width: 68px; height: 190px;
+  position: absolute; left: 50%; bottom: 40px; margin-left: -56px;
+  width: 112px; height: 190px;
   opacity: 0; transform: translateY(60px) scale(0.7); transform-origin: bottom center;
   transition: transform 0.9s 0.65s cubic-bezier(.3,1.5,.5,1), opacity 0.2s 0.65s;
   z-index: 2; cursor: pointer; pointer-events: none;
 }
+.tulip svg { display: block; overflow: visible; }
 .gift.open .tulip { opacity: 1; transform: translateY(-62px) scale(1); pointer-events: auto; }
 .gift.open .tulip:hover { transform: translateY(-70px) scale(1.05) rotate(2deg); }
 .gift.open .tulip { animation: sway 3.2s 1.6s ease-in-out infinite; }
 @keyframes sway { 0%,100% { rotate: -2deg; } 50% { rotate: 2deg; } }
-
-.tl-stem {
-  position: absolute; left: 50%; bottom: 0; width: 10px; height: 128px; margin-left: -5px;
-  background: #7ed99a; border: 3px solid var(--outline); border-radius: 6px;
-}
-.tl-leaf {
-  position: absolute; bottom: 4px; width: 22px; height: 70px;
-  background: #5cc97b; border: 3px solid var(--outline);
-}
-.tl-leaf.l { left: 4px;  border-radius: 100% 0 100% 0; transform: rotate(-12deg); }
-.tl-leaf.r { right: 4px; border-radius: 0 100% 0 100%; transform: rotate(12deg); }
-.tl-head { position: absolute; left: 50%; top: 4px; width: 60px; height: 70px; margin-left: -30px; }
-.tl-head i {
-  position: absolute; bottom: 0; width: 30px; height: 62px;
-  background: linear-gradient(to top, #8a4bdc, #c79bff);
-  border: 3px solid var(--outline);
-  border-radius: 50% 50% 46% 46% / 78% 78% 22% 22%;
-}
-.tl-head .p1 { left: 1px;  transform: rotate(-13deg); transform-origin: bottom center; }
-.tl-head .p2 { right: 1px; transform: rotate(13deg);  transform-origin: bottom center; }
-.tl-head .p3 { left: 50%; margin-left: -15px; height: 68px; z-index: 1; }
 
 /* ===== Tulip viewer (3D) ===== */
 .flower-card {
@@ -303,10 +283,10 @@ body {
 .book-label small { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.1rem; color: var(--purple-700); }
 
 .gift.open .photobook {
-  opacity: 1; transform: translate(88px, -92px) rotate(8deg) scale(1);
+  opacity: 1; transform: translate(100px, -88px) rotate(8deg) scale(1);
   pointer-events: auto; z-index: 4;
 }
-.gift.open .photobook:hover { transform: translate(88px, -102px) rotate(4deg) scale(1.06); }
+.gift.open .photobook:hover { transform: translate(100px, -98px) rotate(4deg) scale(1.06); }
 
 /* ===== Letter modal ===== */
 .overlay {

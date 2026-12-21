@@ -40,12 +40,48 @@
           <div class="env-heart">💜</div>
         </div>
 
-        <!-- purple tulip that rises from the middle (tap to view in 3D) -->
-        <div class="tulip" id="tulip" role="button" tabindex="-1" aria-label="Look at the tulip">
-          <span class="tl-leaf l"></span>
-          <span class="tl-leaf r"></span>
-          <span class="tl-stem"></span>
-          <span class="tl-head"><i class="p1"></i><i class="p2"></i><i class="p3"></i></span>
+        <!-- purple tulip bouquet that rises from the middle (tap to view in 3D) -->
+        <div class="tulip" id="tulip" role="button" tabindex="-1" aria-label="Look at the tulip bouquet">
+          <svg viewBox="0 0 112 190" width="112" height="190" aria-hidden="true">
+            <defs>
+              <linearGradient id="tg" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#7b3fd0"/><stop offset="1" stop-color="#c79bff"/>
+              </linearGradient>
+              <linearGradient id="tg2" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#9b5de5"/><stop offset="1" stop-color="#e0bfff"/>
+              </linearGradient>
+              <g id="th">
+                <path d="M-18 -36 L-16 -54 L-6 -44 L0 -56 L6 -44 L16 -54 L18 -36 Q18 -12 0 0 Q-18 -12 -18 -36Z"/>
+                <path d="M0 -44 Q-5 -24 0 -4" fill="none"/>
+              </g>
+            </defs>
+            <g stroke="#3b1d6e" stroke-linejoin="round" stroke-linecap="round">
+              <!-- back paper -->
+              <path d="M0 100 Q14 92 28 100 Q42 92 56 100 Q70 92 84 100 Q98 92 112 100 L82 178 L30 178Z" fill="#f0b0cf" stroke-width="3"/>
+              <!-- leaves -->
+              <path d="M52 122 Q20 114 8 88 Q40 96 52 122Z" fill="#4fbf75" stroke-width="3"/>
+              <path d="M60 122 Q92 114 104 88 Q72 96 60 122Z" fill="#4fbf75" stroke-width="3"/>
+              <!-- stems (dark underlay, then green) -->
+              <g fill="none">
+                <path d="M56 125 L56 68 M50 125 Q38 100 32 82 M62 125 Q74 100 80 80" stroke-width="8"/>
+                <path d="M56 125 L56 68 M50 125 Q38 100 32 82 M62 125 Q74 100 80 80" stroke="#7ed99a" stroke-width="4"/>
+              </g>
+              <!-- baby's breath -->
+              <g fill="#fff" stroke-width="1.4">
+                <circle cx="16" cy="92" r="3.4"/><circle cx="24" cy="102" r="3"/><circle cx="12" cy="106" r="2.8"/>
+                <circle cx="96" cy="92" r="3.4"/><circle cx="102" cy="104" r="3"/><circle cx="88" cy="108" r="2.8"/>
+                <circle cx="40" cy="98" r="3"/><circle cx="72" cy="98" r="3"/><circle cx="56" cy="104" r="3.2"/>
+              </g>
+              <!-- tulips -->
+              <use href="#th" transform="translate(32 84) rotate(-16) scale(0.85)" fill="url(#tg2)" stroke-width="3.4"/>
+              <use href="#th" transform="translate(80 82) rotate(15) scale(0.9)" fill="url(#tg2)" stroke-width="3.2"/>
+              <use href="#th" transform="translate(56 70)" fill="url(#tg)" stroke-width="3"/>
+              <!-- front paper, ribbon -->
+              <path d="M6 112 Q20 104 32 112 Q44 104 56 112 Q68 104 80 112 Q92 104 106 112 L80 182 L32 182Z" fill="#e487c0" stroke-width="3"/>
+              <path d="M38 152 Q56 160 74 152" fill="none" stroke-width="9"/>
+              <path d="M38 152 Q56 160 74 152" fill="none" stroke="#b07cf0" stroke-width="5"/>
+            </g>
+          </svg>
         </div>
 
         <!-- photobook that pops out -->

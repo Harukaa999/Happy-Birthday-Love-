@@ -129,7 +129,7 @@ gift.addEventListener("click", (e) => {
 
   gift.classList.add("open");
   gift.setAttribute("aria-label", "Gift opened");
-  hint.textContent = "A letter 💌, a photobook 📸 and a tulip 🌷 just for you! Tap them";
+  hint.textContent = "A letter 💌, a photobook 📸 and a bouquet 💐 just for you! Tap them";
   confetti();
 });
 

@@ -2,6 +2,20 @@
 
 A running log of every update made to the birthday website.
 
+## v0.6.0 — Tulip bouquet (2026-12-21)
+
+### Changed
+- **Fixed the tulip shape.** The old petals were narrow at the top and wide at the bottom, so the flower looked upside down. Petals are now cup-shaped: narrow at the base, widest near the top, opening slightly like a real tulip.
+- The single tulip is now a **bouquet** like the reference photo: 5 purple tulips in different shades (deep purple, violet, orchid, plum), green leaves, little white baby's breath, pink and cream wrapping paper, and a purple ribbon with a bow. Same cartoon style and purple colours as before.
+- The smiling face stays on the tallest tulip in the middle.
+- Tilt all the way up in the 3D viewer to look straight down on the bouquet, like the top-view photo.
+- The small bouquet in the gift box is now a matching hand-drawn picture (3 tulips, leaves, baby's breath, pink wrap) instead of the old single flower.
+- The letter and photobook sit slightly further out so the bouquet has room. The hint text now says "a bouquet 💐".
+
+### Notes
+- Tested on a phone-sized screen: the letter, photobook and bouquet all open, close and reopen without errors.
+- The 3D bouquet is made of more pieces than the single tulip. It should still run smoothly on a normal phone, but an older phone could be slower.
+
 ## v0.5.1 — New title (2026-12-21)
 
 ### Changed
