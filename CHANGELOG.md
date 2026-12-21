@@ -2,6 +2,11 @@
 
 A running log of every update made to the birthday website.
 
+## v0.5.1 — New title (2026-12-21)
+
+### Changed
+- The entry screen title now reads **"Happy Birthday Lovee!"** instead of "Happy Birthday Kehlene". Only the big line changed (`HER_NAME` in `script.js` is now `"Lovee!"`).
+
 ## v0.5.0 — 3D purple tulip (2026-12-21)
 
 ### Added

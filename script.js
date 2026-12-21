@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Her name shown in the title
-const HER_NAME = "Kehlene";
+const HER_NAME = "Lovee!";
 
 // The big day: December 22, 2026 at 12:00 AM (local time of whoever opens it)
 const BIRTHDAY = new Date(2026, 11, 22, 0, 0, 0);
